@@ -1,0 +1,31 @@
+<!-- user_activity.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Activity</title>
+</head>
+<body>
+    <h1>Your Activity</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Activity Type</th>
+                <th>Details</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for activity in activities %}
+                <tr>
+                    <td>{{ activity[0] }}</td>
+                    <td>{{ activity[1] }}</td>
+                    <td>{{ activity[2] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register for FUTURE</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769') no-repeat center center fixed;
+            background-size: cover;
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .logo-text {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #00ffff;
+            text-decoration: none;
+            text-shadow: 0 0 10px #00ffff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .register-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            text-align: center;
+            color: #fff;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .register-container h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        input[type="text"], input[type="password"], input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: none;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+        }
+
+        input[type="submit"] {
+            background-color: #00ffff;
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #00cccc;
+        }
+
+        .login-link {
+            margin-top: 15px;
+            display: block;
+            color: #ccc;
+        }
+
+        .login-link a {
+            color: #00ffff;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 40px 20px;
+            text-align: center;
+            color: #ccc;
+        }
+
+        footer h2 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: #00ffff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer img {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo -->
+    <a href="{{ url_for('home') }}" class="logo-text">FUTURE</a>
+
+    <!-- Content Wrapper -->
+    <div class="wrapper">
+        <div class="register-container">
+            <h2>Create Your FUTURE Account</h2>
+            <form method="post">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="submit" value="Register">
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div style="margin-bottom: 20px;">
+            <h2>Connect With Us</h2>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" width="30" height="30"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X" width="30" height="30"></a>
+        </div>
+        <div style="margin-bottom: 20px;">
+            <a href="#">About Us</a> | <a href="#">Contact</a>
+        </div>
+        <p style="font-size: 0.9em;">&copy; 2025 FUTURE. All rights reserved.</p>
+    </footer>
+</body>
+</html>

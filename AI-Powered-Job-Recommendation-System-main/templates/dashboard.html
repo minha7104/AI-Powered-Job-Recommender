@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard - FUTURE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 8px #000000;
+      text-decoration: none;
+    }
+
+    .home-btn {
+      background-color: #00ffff;
+      color: #000;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-decoration: none;
+    }
+
+    .home-btn:hover {
+      background-color: #00cccc;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+      margin-bottom: 40px;
+    }
+
+    .info-box {
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 30px 40px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    .info-item {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .info-item span {
+      color: #00ffff;
+      font-weight: bold;
+    }
+
+    .reset-btn {
+      margin-top: 20px;
+      background-color: #00ffff;
+      color: #000;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .reset-btn:hover {
+      background-color: #00cccc;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 40px 20px;
+      text-align: center;
+      color: #ccc;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #00ffff;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    footer img {
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="{{ url_for('home') }}" class="logo-text">FUTURE</a>
+    <a href="{{ url_for('home') }}" class="home-btn">Home</a>
+  </div>
+
+  <!-- Content -->
+  <div class="container">
+    <h1>User Dashboard</h1>
+    <div class="info-box">
+      <div class="info-item">
+        <span>Username:</span> {{ user_info[0] }}
+      </div>
+      <div class="info-item">
+        <span>Email:</span> {{ user_info[1] }}
+      </div>
+      <div class="info-item">
+        <span>Password:</span> ••••••••
+      </div>
+
+      <form action="{{ url_for('reset_password') }}" method="post">
+        <button class="reset-btn" type="submit">Reset Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div style="margin-bottom: 20px;">
+      <h2 style="color: #fff; margin-bottom: 15px;">Connect With Us</h2>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" width="30" height="30"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X" width="30" height="30"></a>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <a href="#">About Us</a> |
+      <a href="#">Contact</a>
+    </div>
+
+    <p style="font-size: 0.9em;">&copy; 2025 FUTURE. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

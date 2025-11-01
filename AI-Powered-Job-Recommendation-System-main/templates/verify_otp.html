@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url("{{ url_for('static', filename='otp.jpeg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        .logo-text {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #00ffff;
+            text-decoration: none;
+            text-shadow: 0 0 10px #00ffff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            background-color: rgba(0, 0, 0, 0.75);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+            width: 360px;
+            text-align: center;
+        }
+
+        .form-box h2 {
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .info {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+
+        .form-box input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0 20px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-box input[type="submit"],
+        .form-box button {
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #00ffff;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .form-box input[type="submit"]:hover,
+        .form-box button:hover {
+            background-color: #00cccc;
+        }
+
+        .timer {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FUTURE logo link -->
+    <a href="{{ url_for('home') }}" class="logo-text">FUTURE</a>
+
+    <div class="container">
+        <div class="form-box">
+            <h2>Verify Your Email</h2>
+            <div class="info">
+                OTP sent to <strong>{{ masked_email }}</strong>
+            </div>
+
+            <form method="post">
+                <input type="text" name="otp" placeholder="Enter OTP" required><br>
+                <input type="submit" value="Verify">
+            </form>
+
+            <div class="timer" id="countdown">Resend OTP in 60s</div>
+
+            
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer for resend OTP
+        let countdown = 60;
+        const countdownEl = document.getElementById("countdown");
+        const resendBtn = document.getElementById("resendBtn");
+
+        const timer = setInterval(() => {
+            countdown--;
+            countdownEl.textContent = `Resend OTP in ${countdown}s`;
+
+            if (countdown <= 0) {
+                clearInterval(timer);
+                countdownEl.classList.add("hidden");
+                resendBtn.classList.remove("hidden");
+            }
+        }, 1000);
+    </script>
+
+    <!-- Optional error display via JavaScript alert -->
+    {% if error %}
+    <script>
+        alert("{{ error }}");
+    </script>
+    {% endif %}
+    <footer style="background: rgba(0, 0, 0, 0.85); padding: 40px 20px; text-align: center; color: #ccc; margin-top: 60px;">
+        <div style="margin-bottom: 20px;">
+            <h2 style="color: #fff; margin-bottom: 15px;">Connect With Us</h2>
+            <a href="#" style="margin: 0 10px; display: inline-block;">
+                <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" width="30" height="30">
+            </a>
+            <a href="#" style="margin: 0 10px; display: inline-block;">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30">
+            </a>
+            <a href="#" style="margin: 0 10px; display: inline-block;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X" width="30" height="30">
+            </a>
+        </div>
+    
+        <div style="margin-bottom: 20px;">
+            <a href="#" style="color: #00ffff; text-decoration: none; margin: 0 15px;">About Us</a>
+            |
+            <a href="#" style="color: #00ffff; text-decoration: none; margin: 0 15px;">Contact</a>
+        </div>
+    
+        <p style="font-size: 0.9em;">&copy; 2025 FUTURE. All rights reserved.</p>
+    </footer>
+</body>
+</html>

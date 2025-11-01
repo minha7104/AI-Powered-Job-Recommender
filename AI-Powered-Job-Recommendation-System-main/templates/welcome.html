@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to FUTURE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url("{{ url_for('static', filename='welcome.jpeg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: -1;
+        }
+
+        /* Sticky Top Logo */
+        .brand {
+            position: fixed;
+            top: 20px;
+            left: 30px;
+            font-size: 32px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 2px;
+            z-index: 10;
+            text-shadow: 0 0 8px #000000;
+        }
+
+        /* Sticky Auth Buttons */
+        .auth-buttons {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .auth-buttons a button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 25px;
+            background-color: rgb(255, 255, 255);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+        }
+
+        .auth-buttons a button:hover {
+            background-color: #a0d3df;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffffff;
+        }
+
+        /* Center Hero Section */
+        .center-content {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        .center-content h1 {
+            font-size: 5em;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 30px;
+            color: #ffffff;
+            animation: glowPulse 3s infinite alternate, fadeInUp 2s ease-out forwards;
+            text-shadow: 0 0 10px rgb(0, 0, 0), 0 0 20px rgb(0, 0, 0);
+        }
+
+        .center-content p {
+            font-size: 1.2em;
+            max-width: 750px;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* Extra Section */
+        .extra-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .extra-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #0ff;
+        }
+
+        .extra-section p {
+            font-size: 1.15em;
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        /* Animations */
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 8px #0ff, 0 0 16px #0ff; }
+            to { text-shadow: 0 0 20px #0ff, 0 0 40px #0ff; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .center-content h1 {
+                font-size: 3em;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                top: 15px;
+                right: 15px;
+            }
+
+            .auth-buttons a button {
+                font-size: 0.9em;
+            }
+        }
+        /* Distinct Job Section */
+.job-section {
+    padding: 80px 20px;
+    background: linear-gradient(to bottom, rgba(0, 20, 40, 0.95), rgba(0, 10, 20, 0.9));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.job-container {
+    max-width: 900px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    text-align: center;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.job-container h2 {
+    font-size: 2.7em;
+    color: #00ffff;
+    margin-bottom: 20px;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 12px #00ffff44;
+}
+
+.job-container p {
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: #e0e0e0;
+}
+.start-button {
+    margin-top: 40px;
+    display: inline-block;
+    padding: 14px 30px;
+    font-size: 1.1em;
+    color: #000;
+    background-color: #00ffff;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    box-shadow: 0 0 15px #00ffffaa;
+}
+
+.start-button:hover {
+    background-color: #00dddd;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 25px #00ffff;
+}
+/* Loader overlay */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #00ffff;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="spinner"></div>
+      </div>
+    
+      <!-- Your Page Content (hide by default) -->
+      <div id="main-content" style="display: none;">
+    
+
+    <!-- Sticky Logo -->
+    <div class="brand">FUTURE</div>
+
+    <!-- Sticky Login/Register Buttons -->
+    <div class="auth-buttons">
+        <a href="{{ url_for('login') }}"><button>Login</button></a>
+        <a href="{{ url_for('register') }}"><button>Register</button></a>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="center-content">
+        <h1>The Future</h1>
+        
+       <p>Welcome to <strong>FUTURE</strong>, your intelligent career compass. Our AI-powered system analyzes thousands of job opportunities and your unique profile to match you with roles that truly fit. No more guessing — just personalized job discovery driven by advanced technology designed to help you grow.</p>
+       
+
+    </div>
+
+    <!-- Job Hunting Section -->
+    <div class="extra-section">
+        <h2>Revolutionizing Job Hunting</h2>
+        <p>Job searching doesn't have to be stressful. With FUTURE, you gain an assistant that understands industry trends, required skills, and your aspirations. Whether you're a fresh graduate or an experienced professional, our system adapts to your needs and helps you find not just a job — but the right job.</p>
+        <a href="{{ url_for('login') }}" class="start-button">Let’s Start →</a>
+    </div>
+    <!-- Challenges in Job Searching Section -->
+    <!-- Job Hunting Section - Styled Separately -->
+<section class="job-section">
+    <div class="job-container">
+        <h2>Revolutionizing Job Hunting</h2>
+        <p>Job searching doesn't have to be stressful. With <strong>FUTURE</strong>, you gain an assistant that understands industry trends, required skills, and your aspirations. Whether you're a fresh graduate or an experienced professional, our system adapts to your needs and helps you find not just a job — but the right job.</p>
+    </div>
+</section>
+
+<!-- Footer Section -->
+<footer style="background: rgba(0, 0, 0, 0.85); padding: 40px 20px; text-align: center; color: #ccc; margin-top: 60px;">
+    <div style="margin-bottom: 20px;">
+        <h2 style="color: #fff; margin-bottom: 15px;">Connect With Us</h2>
+        <a href="#" style="margin: 0 10px; display: inline-block;">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" width="30" height="30">
+        </a>
+        <a href="#" style="margin: 0 10px; display: inline-block;">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30">
+        </a>
+        <a href="#" style="margin: 0 10px; display: inline-block;">
+            <img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X" width="30" height="30">
+        </a>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <a href="#" style="color: #00ffff; text-decoration: none; margin: 0 15px;">About Us</a>
+        |
+        <a href="#" style="color: #00ffff; text-decoration: none; margin: 0 15px;">Contact</a>
+    </div>
+
+    <p style="font-size: 0.9em;">&copy; 2025 FUTURE. All rights reserved.</p>
+</footer>
+<script>
+    function hideLoader() {
+      document.getElementById('loading-screen').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+    }
+  
+    window.addEventListener('load', hideLoader);
+  
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        hideLoader();
+      }
+    });
+  </script>
+  
+
+
+</body>
+</html>

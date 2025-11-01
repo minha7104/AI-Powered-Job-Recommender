@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jobs in “{{ query }}”</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("{{ url_for('static', filename='location.jpeg') }}") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #fff;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: -1;
+    }
+
+    .top-bar {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 40px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #00f7ff;
+      text-decoration: none;
+      text-shadow: 0 0 10px #00f7ff, 0 0 20px #007BFF;
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover {
+      transform: scale(1.05);
+    }
+
+    .container {
+      padding: 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 25px;
+      color: #00f7ff;
+      text-shadow: 0 0 5px #00f7ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      color: #f1f1f1;
+    }
+
+    th {
+      background: #007BFF;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #00f7ff;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-size: 14px;
+      color: #ccc;
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 1px solid #333;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #222;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #00f7ff;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="{{ url_for('home') }}" class="brand">FUTURE</a>
+  </div>
+
+  <div class="container">
+    <h2>Jobs for “{{ query }}”</h2>
+    {% if jobs %}
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Job Title</th>
+            <th>Salary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in jobs %}
+          <tr>
+            <td>{{ job.location }}</td>
+            <td>{{ job.title }}</td>
+            <td>{{ job.salary }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No jobs found in “{{ query }}.”</p>
+    {% endif %}
+    <a href="{{ url_for('home') }}" class="back-link">← Back to Search</a>
+  </div>
+
+  <footer>
+    &copy; 2025 <strong>FUTURE</strong> — Your AI-Powered Career Assistant 🚀
+  </footer>
+</body>
+</html>
